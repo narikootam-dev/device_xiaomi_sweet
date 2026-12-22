@@ -129,9 +129,10 @@ on boot
 
 on property:sys.boot_completed=1
     # Set allocstall_threshold to 0
-    # Set swappiness to 100
+    # Set swappiness to 100 and min_free_kbytes to ~157 MB
     write /sys/module/vmpressure/parameters/allocstall_threshold 0
     write /proc/sys/vm/swappiness 100
+    write /proc/sys/vm/min_free_kbytes 161072
 
     # Enable ZRAM on boot_complete
     swapon_all /vendor/etc/fstab.zram
